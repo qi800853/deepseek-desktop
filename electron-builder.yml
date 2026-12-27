@@ -1,0 +1,39 @@
+appId: com.qinghuan.deepseekdesktop
+productName: DeepSeek Desktop
+copyright: Copyright © 2026 清欢
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**/*
+  - package.json
+asar: true
+compression: normal
+npmRebuild: false
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+win:
+  icon: build/icon.ico
+  executableName: DeepSeek Desktop
+  artifactName: DeepSeek-Desktop-${version}-win-${arch}-portable.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+nsis:
+  artifactName: DeepSeek-Desktop-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DeepSeek Desktop
+  uninstallDisplayName: DeepSeek Desktop
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - zh_CN
+  language: "2052"
+  runAfterFinish: true

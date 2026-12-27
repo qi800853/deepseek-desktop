@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1f42"/>
+      <stop offset="0.55" stop-color="#071127"/>
+      <stop offset="1" stop-color="#040912"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="96" y1="112" x2="424" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#58e0f2"/>
+      <stop offset="0.48" stop-color="#4d8cff"/>
+      <stop offset="1" stop-color="#4058f5"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.22" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#45d6e8" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#45d6e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.82" cy="0.88" r="0.55">
+      <stop offset="0" stop-color="#4d6bfe" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4d6bfe" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="496" height="496" rx="118" fill="url(#bg)"/>
+  <rect x="8" y="8" width="496" height="496" rx="118" fill="url(#glowA)"/>
+  <rect x="8" y="8" width="496" height="496" rx="118" fill="url(#glowB)"/>
+  <rect x="14" y="14" width="484" height="484" rx="112" fill="none" stroke="#87a8ff" stroke-opacity="0.22" stroke-width="4"/>
+
+  <path d="M256 104C350 104 420 164 420 244C420 324 350 384 256 384C231 384 207 380 185 373L112 420L131 350C100 322 84 286 84 244C84 164 160 104 256 104Z"
+        fill="#2f66ff" fill-opacity="0.45" filter="url(#soft)"/>
+  <path d="M256 100C352 100 424 160 424 242C424 324 352 388 256 388C231 388 206 384 184 377L106 426L126 352C96 323 80 286 80 242C80 160 160 100 256 100Z"
+        fill="url(#bubble)"/>
+  <path d="M256 100C352 100 424 160 424 242C424 324 352 388 256 388C231 388 206 384 184 377L106 426L126 352C96 323 80 286 80 242C80 160 160 100 256 100Z"
+        fill="none" stroke="#dff7ff" stroke-opacity="0.4" stroke-width="7" stroke-linejoin="round"/>
+
+  <path d="M148 226C176 196 204 256 232 226C260 196 288 256 316 226C336 205 356 214 374 228"
+        fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 288C186 266 208 308 230 288C252 268 274 308 296 288C318 268 340 300 360 290"
+        fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="408" cy="118" r="17" fill="#8ff3ff"/>
+  <circle cx="408" cy="118" r="30" fill="#8ff3ff" fill-opacity="0.25" filter="url(#soft)"/>
+  <circle cx="106" cy="132" r="7" fill="#b7ccff" fill-opacity="0.9"/>
+</svg>
