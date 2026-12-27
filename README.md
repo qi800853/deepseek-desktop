@@ -71,13 +71,13 @@
 | <img src="docs/screenshots/08-light-code.png" alt="浅色主题下的 TypeScript 代码高亮" width="100%"> | <img src="docs/screenshots/07-settings.png" alt="设置对话框：主题、默认模型与思考强度" width="100%"> |
 
 <details>
-<summary>更多截图：模型菜单、KaTeX 公式、文件问答</summary>
+<summary>更多截图：模型菜单、KaTeX 公式、Mermaid 流程图、文件问答</summary>
 
 | 模型选择 | 数学公式（KaTeX） |
 | --- | --- |
 | <img src="docs/screenshots/06-models.png" alt="模型选择菜单" width="100%"> | <img src="docs/screenshots/09-math-dark.png" alt="水池注水问题与 KaTeX 公式渲染" width="100%"> |
-| **上传文档后提问** | |
-| <img src="docs/screenshots/10-file-chat.png" alt="上传 Markdown 文档后的对话" width="100%"> | |
+| **Mermaid 流程图** | **上传文档后提问** |
+| <img src="docs/screenshots/11-mermaid-dark.png" alt="Mermaid 请求重试流程图" width="100%"> | <img src="docs/screenshots/10-file-chat.png" alt="上传 Markdown 文档后的对话" width="100%"> |
 
 </details>
 
@@ -201,7 +201,7 @@ npm run test:e2e     # 真实 Electron + 本地 mock API 的端到端冒烟
 npm run screenshots  # 重新截取 docs/screenshots/*.png
 ```
 
-端到端脚本覆盖：三步向导与无效 / 有效 Key 校验、流式思考 + 联网搜索 + 引用、展开思考、模型与思考强度菜单、设置与密钥标签页、浅色 / 暗色切换、代码高亮与表格、Pro + 极深思考追问的请求体校验、KaTeX 公式、TTS 调用、文件上传并随消息发送、编辑重发、重新生成、备份导出（校验不含密钥）与覆盖导入、侧栏重命名、关闭重启后的设置与会话持久化。
+端到端脚本覆盖：三步向导与无效 / 有效 Key 校验、流式思考 + 联网搜索 + 引用、展开思考、模型与思考强度菜单、设置与密钥标签页、浅色 / 暗色切换、代码高亮与表格、Pro + 极深思考追问的请求体校验、KaTeX 公式、Mermaid 流程图按需渲染、TTS 调用、文件上传并随消息发送、编辑重发、重新生成、备份导出（校验不含密钥）与覆盖导入、侧栏重命名、关闭重启后的设置与会话持久化。
 
 ## 贡献与反馈
 

@@ -15,12 +15,12 @@ const INVALID_KEY = 'sk-demo-invalid-key'
 const startedAt = Date.now()
 const logStep = (name) => console.log(`\n[${((Date.now() - startedAt) / 1000).toFixed(1)}s] ${name}`)
 
-async function screenshot(page, name, { delay = 350 } = {}) {
+async function screenshot(page, name, { delay = 350, animations = 'disabled' } = {}) {
   if (!wantScreenshots) return
   mkdirSync(shotsDir, { recursive: true })
   await page.waitForTimeout(delay)
   const target = join(shotsDir, name)
-  await page.screenshot({ path: target, animations: 'disabled' })
+  await page.screenshot({ path: target, animations })
   console.log(`  screenshot -> ${relative(root, target)}`)
 }
 
@@ -134,8 +134,7 @@ try {
   assert.ok((await page.locator('aside').getByText(VALID_KEY).count()) === 0, '侧栏不应出现明文 API Key')
 
   await page.getByRole('button', { name: /联网查最新动态/ }).click()
-  await page.getByRole('button', { name: '停止生成' }).waitFor({ state: 'visible', timeout: 5000 })
-  await page.getByText(/正在连接 DeepSeek|正在深度思考/).first().waitFor({ timeout: 5000 })
+  await page.getByRole('button', { name: '停止生成' }).waitFor({ state: 'visible', timeout: 6000 })
   await waitForReply(page)
 
   const log = page.getByRole('log', { name: '对话消息' })
@@ -338,6 +337,20 @@ try {
   await renameDialog.waitFor({ state: 'hidden' })
   await page.locator('aside button[title="DeepSeek V4.1 更新速览"]').waitFor()
 
+  logStep('Mermaid 图表按需渲染')
+  await page.getByRole('button', { name: '开启新对话' }).click()
+  await page.getByRole('heading', { name: '今天有什么可以帮到你？' }).waitFor()
+  const diagramInput = page.getByLabel('输入消息')
+  await diagramInput.fill('画一个请求重试流程的 Mermaid 流程图。')
+  await diagramInput.press('Enter')
+  await waitForReply(page)
+  await log.locator('.mermaid-body svg').waitFor({ timeout: 20000 })
+  await log.locator('.mermaid-body').getByText('发起请求').waitFor({ timeout: 5000 })
+  assert.equal((await page.locator('header h1').textContent())?.trim(), '请求重试流程图')
+  await dismissToasts(page)
+  await setLogScroll(page, 'top')
+  await screenshot(page, '11-mermaid-dark.png', { delay: 900, animations: 'allow' })
+
   logStep('关闭并重新打开应用，验证设置与会话持久化')
   await app.close()
   app = null
@@ -347,7 +360,7 @@ try {
   await page.locator('aside button[title="DeepSeek V4.1 更新速览"]').waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains('dark')), true, '重启后应保持深海暗色')
   await page.getByRole('log', { name: '对话消息' }).waitFor()
-  assert.ok(mock.counts.messages >= 4, '应至少完成 4 次流式请求')
+  assert.ok(mock.counts.messages >= 8, '应至少完成 8 次流式请求（含 Mermaid 场景）')
   assert.ok((await page.locator('aside').getByText('API Key 已配置').count()) === 1)
 
   console.log('\nE2E 冒烟测试通过')

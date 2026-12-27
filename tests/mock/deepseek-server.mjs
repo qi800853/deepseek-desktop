@@ -136,6 +136,20 @@ $$T=\\frac{1}{\\frac{5}{24}}=\\frac{24}{5}=4.8\\text{ 小时}$$
 
 换算成小时与分钟：$0.8\\times 60=48$ 分钟，因此是 **4 小时 48 分钟**。`
 
+const DIAGRAM_ANSWER = `这是一个展示请求重试流程的 Mermaid 图：
+
+\`\`\`mermaid
+flowchart LR
+  A["发起请求"] --> B{"响应成功?"}
+  B -->|是| C["返回结果"]
+  B -->|否| D["指数退避等待"]
+  D --> E{"还有重试次数?"}
+  E -->|是| A
+  E -->|否| F["抛出错误"]
+\`\`\`
+
+重试的核心是**只对可恢复的错误重试**：网络抖动、超时与 5xx 值得再试；4xx 通常意味着请求本身有问题，重试只会浪费时间和额度。`
+
 const VECTOR_ANSWER = `可以把**向量数据库**想成一座“按意思找邻居”的图书馆。
 
 ### 一个生活比喻
@@ -183,6 +197,11 @@ const SCENARIOS = {
     thinking: THINKING_STEPS.vector,
     textBlocks: [{ text: VECTOR_ANSWER }]
   },
+  diagram: {
+    title: '请求重试流程图',
+    thinking: ['用户想要一张请求重试流程图，用 Mermaid 的 flowchart 表达分支即可。', '把成功、失败、退避与重试次数判断画成节点，再补一句只对可恢复错误重试的说明。'],
+    textBlocks: [{ text: DIAGRAM_ANSWER }]
+  },
   generic: {
     title: 'DeepSeek 对话',
     thinking: THINKING_STEPS.generic,
@@ -222,6 +241,7 @@ function sendJson(res, status, payload) {
 
 function pickScenario(text) {
   if (/DeepSeek\s*V4\.1|最近一次更新|联网查最新动态|更新要点|全家桶/i.test(text)) return 'search'
+  if (/mermaid|流程图|时序图/i.test(text)) return 'diagram'
   if (/fetch|重试|超时取消|写一段代码|封装/i.test(text)) return 'code'
   if (/水池|进水管|放水管|放空|逐步推理/.test(text)) return 'math'
   if (/向量数据库|RAG|复杂概念/i.test(text)) return 'vector'

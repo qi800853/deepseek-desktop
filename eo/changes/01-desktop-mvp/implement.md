@@ -6,8 +6,8 @@
 - **主进程**：窗口与自定义标题栏、单实例锁、权限与导航拦截、生产 CSP 注入、`SettingsStore`（`safeStorage` 加密）、`DeepSeekClient`（Messages SSE、Files、TTS、ASR）、`SseParser`、`files:save-text` 原生保存。
 - **preload / shared**：白名单 IPC 与类型；请求构造、流事件合并、回答视图、错误映射等纯函数。
 - **界面**：四层组件；`OnboardingPage` 三步向导；`ChatPage`（侧栏、头部配置徽章、欢迎页、消息流、输入区、设置、Toast）；`DesignSystemPage`（`#/design-system`）。深海暗色 / 浅色双主题，默认跟随系统。
-- **能力**：模型 Flash / Pro，思考 关闭 / 低 / 高 / 极深，联网搜索与深度思考搜索、阅读链接、引用、标题、附件（图片压缩 / 文档 / 语料）、TTS、ASR、拒答处理、编辑重发、重新生成、重命名、置顶、搜索、导出 Markdown、JSON 备份导入导出、清空全部对话。
-- **资产**：`build/icon.svg` 原创图标与生成物 `icon.png` / `icon.ico`；`docs/screenshots/01..10` 截图；`docs/social-preview.png`；`README.md`、`README.en.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、CI。
+- **能力**：模型 Flash / Pro，思考 关闭 / 低 / 高 / 极深，联网搜索与深度思考搜索、阅读链接、引用、标题、附件（图片压缩 / 文档 / 语料）、TTS、ASR、拒答处理、Markdown / 代码高亮 / KaTeX / Mermaid、编辑重发、重新生成、重命名、置顶、搜索、导出 Markdown、JSON 备份导入导出、清空全部对话。
+- **资产**：`build/icon.svg` 原创图标与生成物 `icon.png` / `icon.ico`；`docs/screenshots/01..11` 截图；`docs/social-preview.png`；`README.md`、`README.en.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、CI。
 - **产物**：`release/DeepSeek-Desktop-Setup-1.0.0.exe`（NSIS x64）、`release/DeepSeek-Desktop-1.0.0-win-x64-portable.zip`（zip x64）、`release/SHA256SUMS.txt`。
 
 ## 自验（2026-12-27）
@@ -16,17 +16,17 @@
 |---|---|
 | `npm run typecheck` | 通过 |
 | `npm run lint` | 0 error / 0 warning（收尾时重跑确认） |
-| `npm run check:ui` | 通过，扫描 21 个页面 / 复合组件文件无违规 |
+| `npm run check:ui` | 通过，扫描 22 个页面 / 复合组件文件无违规 |
 | `npm run test` | 4 个测试文件，36 个用例全部通过 |
 | `npm run build` | 通过，生产 HTML 注入 CSP |
-| `npm run test:e2e`（开发构建） | 通过：models=2，messages=7，files=1，tts=1；含向导、流式搜索与引用、展开思考、菜单、设置、浅色、代码 / 表格、Pro+极深追问、KaTeX、TTS、文件上传、编辑重发、重新生成、备份导出与覆盖导入、重命名、重启持久化 |
-| 打包后 `win-unpacked` + 完整 e2e | 通过（同样 7 次消息请求、1 次上传、1 次 TTS） |
+| `npm run test:e2e`（开发构建） | 通过：models=2，messages=8，files=1，tts=1；含向导、流式搜索与引用、展开思考、菜单、设置、浅色、代码 / 表格、Pro+极深追问、KaTeX、Mermaid 流程图、TTS、文件上传、编辑重发、重新生成、备份导出与覆盖导入、重命名、重启持久化 |
+| 打包后 `win-unpacked` + 完整 e2e | 通过（同样 8 次消息请求、1 次上传、1 次 TTS；最终重建产物复跑通过） |
 | 便携 zip 解压 + 完整 e2e | 通过 |
 | NSIS `/S` 安装到 `tmp/eo/install-test` + 完整 e2e | 通过；静默卸载后快捷方式、注册表项与程序文件已移除（空目录随后清理） |
-| `npm run screenshots` | 生成 10 张真实 Electron 窗口截图 + 社交预览图 |
+| `npm run screenshots` | 生成 11 张真实 Electron 窗口截图 + 社交预览图 |
 
 ### 截图清单
-`01-hero-dark.png` 暗色联网搜索主界面 · `02-onboarding.png` 向导第 1 步 · `03-onboarding-preferences.png` 向导第 3 步 · `04-thinking.png` 展开思考 · `05-thinking-levels.png` 思考强度菜单 · `06-models.png` 模型菜单 · `07-settings.png` 设置 · `08-light-code.png` 浅色代码高亮 · `09-math-dark.png` KaTeX 公式 · `10-file-chat.png` 文件问答。
+`01-hero-dark.png` 暗色联网搜索主界面 · `02-onboarding.png` 向导第 1 步 · `03-onboarding-preferences.png` 向导第 3 步 · `04-thinking.png` 展开思考 · `05-thinking-levels.png` 思考强度菜单 · `06-models.png` 模型菜单 · `07-settings.png` 设置 · `08-light-code.png` 浅色代码高亮 · `09-math-dark.png` KaTeX 公式 · `10-file-chat.png` 文件问答 · `11-mermaid-dark.png` Mermaid 流程图。
 
 截图全部来自真实运行的 Electron 窗口，数据由 `tests/mock/deepseek-server.mjs` 本地模拟 API 注入；未使用静态 HTML 或组件预览页冒充。
 
@@ -41,6 +41,10 @@
 ## 发布记录（2026-12-27）
 
 - 仓库：https://github.com/qi800853/deepseek-desktop （公开；描述、13 个 topics、主页均已在 `gh repo edit` 中设置）
-- Release：https://github.com/qi800853/deepseek-desktop/releases/tag/v1.0.0 （Setup exe 124,841,981 字节；便携 zip 157,020,103 字节；SHA256SUMS.txt 209 字节）
-- CI：push 触发的 `CI` 工作流（run 52081253137）通过；README 三个下载链接 HTTP 200 校验通过。
+- Release：https://github.com/qi800853/deepseek-desktop/releases/tag/v1.0.0
+  - Setup exe：124,844,131 字节，SHA-256 `69dad989ad493caa89becd48555eeb9e56a7b8575347506a771c4f9a2b982879`
+  - 便携 zip：157,020,030 字节，SHA-256 `b6897c9a9881c92dc668345508b6d41bb5628495ec308eefb9956e42e84b0681`
+  - `SHA256SUMS.txt`：209 字节，与本地 `sha256sum` 输出一致（`gh release download` 复核）
+- 发布后修复了 Mermaid v13 暗色主题的标签可读性，重建产物并以 `gh release upload --clobber` 替换了 v1.0.0 的三个资产、同步更新 Release Notes 校验值；最终产物三种形态再次验证通过。
+- CI：push 触发的 `CI` 工作流通过（run 52081253137、52081815138；最终文档提交后由仓库 Actions 再次验证）。
 - 社交预览图：`docs/social-preview.png` 已生成；GitHub 不提供 CLI 上传接口，待网页手动设置。
