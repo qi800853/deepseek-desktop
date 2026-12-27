@@ -4,7 +4,7 @@
 
 # DeepSeek Desktop
 
-**把 DeepSeek 放进你的桌面。** 清欢维护的非官方 DeepSeek API 桌面客户端。
+**把 DeepSeek 放进你的桌面。** 清欢维护的非官方 DeepSeek API 桌面客户端，基于 Electron 打造，支持 Windows 10/11；把网页端同款的思考模式、联网搜索与来源引用、文件问答和语音装进桌面。
 
 [![Release](https://img.shields.io/github/v/release/qi800853/deepseek-desktop?style=flat-square&color=4d6bfe&label=release)](https://github.com/qi800853/deepseek-desktop/releases/latest)
 [![CI](https://github.com/qi800853/deepseek-desktop/actions/workflows/ci.yml/badge.svg)](https://github.com/qi800853/deepseek-desktop/actions/workflows/ci.yml)

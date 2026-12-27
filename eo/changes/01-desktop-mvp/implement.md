@@ -7,7 +7,7 @@
 - **preload / shared**：白名单 IPC 与类型；请求构造、流事件合并、回答视图、错误映射等纯函数。
 - **界面**：四层组件；`OnboardingPage` 三步向导；`ChatPage`（侧栏、头部配置徽章、欢迎页、消息流、输入区、设置、Toast）；`DesignSystemPage`（`#/design-system`）。深海暗色 / 浅色双主题，默认跟随系统。
 - **能力**：模型 Flash / Pro，思考 关闭 / 低 / 高 / 极深，联网搜索与深度思考搜索、阅读链接、引用、标题、附件（图片压缩 / 文档 / 语料）、TTS、ASR、拒答处理、Markdown / 代码高亮 / KaTeX / Mermaid、编辑重发、重新生成、重命名、置顶、搜索、导出 Markdown、JSON 备份导入导出、清空全部对话。
-- **资产**：`build/icon.svg` 原创图标与生成物 `icon.png` / `icon.ico`；`docs/screenshots/01..11` 截图；`docs/social-preview.png`；`README.md`、`README.en.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、CI。
+- **资产**：`build/icon.svg` 原创图标与生成物 `icon.png` / `icon.ico`；`docs/screenshots/01..11` 截图；`build/social-preview.png`；`README.md`、`README.en.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、CI。
 - **产物**：`release/DeepSeek-Desktop-Setup-1.0.0.exe`（NSIS x64）、`release/DeepSeek-Desktop-1.0.0-win-x64-portable.zip`（zip x64）、`release/SHA256SUMS.txt`。
 
 ## 自验（2026-12-27）
@@ -47,7 +47,7 @@
   - `SHA256SUMS.txt`：209 字节，与本地 `sha256sum` 输出一致（`gh release download` 复核）
 - 发布后修复了 Mermaid v13 暗色主题的标签可读性，重建产物并以 `gh release upload --clobber` 替换了 v1.0.0 的三个资产、同步更新 Release Notes 校验值；最终产物三种形态再次验证通过。
 - CI：push 触发的 `CI` 工作流通过（run 52081253137、52081815138；最终文档提交后由仓库 Actions 再次验证）。
-- 社交预览图：`docs/social-preview.png` 已生成；GitHub 不提供 CLI 上传接口，待网页手动设置。
+- 社交预览图：`build/social-preview.png` 已生成；GitHub 不提供 CLI 上传接口，待网页手动设置。
 
 ## v1.0.1 修复记录（2026-12-27）
 
@@ -61,3 +61,13 @@
   - `SHA256SUMS.txt`：209 字节（与本地 sha256sum 一致）
 - 真实 API 验证仍受限于环境无可用 Key：本次错误由用户真实调用暴露，修复后以「官方文档规则 + mock 严格校验 + 单测 + e2e」四层确认；首次真实调用仍建议观察。
 - **旧版本清理**：按用户要求只保留 v1.0.1；GitHub Release `v1.0.0` 与 tag `v1.0.0` 已删除，`release/` 下的 1.0.0 安装包、便携 zip 与 blockmap 已删除，`release/` 仅保留 1.0.1 产物。
+
+## 站内分发准备（2026-12-27）
+
+- **Topics**：13 → 19，新增 `llm-client`、`ai-chat`、`ai-assistant`、`windows-desktop`、`local-first`、`deepseek-v4`；按用户要求只加 `deepseek-v4` 一个模型词，保留 1 个空位（GitHub 单仓库上限 20）。
+- **Description**：改为中英混排 `Unofficial DeepSeek desktop client (DeepSeek 桌面版 / 客户端) for Windows — Electron + React, thinking effort, web search with citations, files, voice.`。
+- **Discussions**：`has_discussions` false → true；GitHub GraphQL 无创建分类的 mutation、REST 也没有分类接口，因此三个中文分类无法通过 API 创建；已用现有最接近的默认分类（Ideas / Q&A / General）创建 3 条种子帖（#1 功能建议、#2 安装问题、#3 使用技巧）。待用户在网页手动建分类后，可用 `updateDiscussion(categoryId)` 把帖子移入。
+- **README 前 10 行**：首段定位句与紧随其后的句子补齐 `Windows`、`Electron`、`联网搜索`、`思考模式`；6/6 命中，徽章位置（第 9–14 行）与整体结构未动。
+- **社交预览图**：新做 `build/social-preview.png`（1280×640，深海底色 + 图标 + “DeepSeek Desktop” + “用你自己的 API Key”）；未上传，待用户在仓库 Settings → Social preview 手动上传。旧 `docs/social-preview.png` 已删除。
+- **Release**：v1.0.1 正文重写为关键词 + 变更点 + 能力 + 下载校验 + 验证情况；不重建 v1.0.0。
+- **未做（等草案确认）**：Pages 落地页、winget 清单/PR、awesome 列表调研、三份发布文案、48 小时投放表。

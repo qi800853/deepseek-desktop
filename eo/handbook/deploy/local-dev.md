@@ -37,9 +37,9 @@
 - 发布命令：
   1. `npm run check && npm run lint && npm run build` 全绿
   2. `npm run dist:win`，再对 `win-unpacked` / 便携 zip / 安装版各跑一次完整 e2e
-  3. `git tag` 不需要手打；`gh release create v1.0.1 release/DeepSeek-Desktop-Setup-1.0.1.exe release/DeepSeek-Desktop-1.0.1-win-x64-portable.zip release/SHA256SUMS.txt --title "DeepSeek Desktop v1.0.1" --notes-file <notes> --latest`
+  3. `gh release edit v1.0.1 --notes-file <notes>` 可更新正文；新版本才用 `gh release create`
   4. `gh repo edit qi800853/deepseek-desktop --homepage <release url> --add-topic ...`
-- 社交预览图已备 `docs/social-preview.png`（1280×640）；GitHub 目前没有设置它的 REST/CLI 接口，需在仓库 Settings 网页手动上传（v1.0.1 发布时未上传）。
+- 社交预览图已备 `build/social-preview.png`（1280×640）；GitHub 目前没有设置它的 REST/CLI 接口，需在仓库 Settings 网页手动上传（v1.0.1 站内分发轮仍未上传，待网页手动操作）。
 
 ## 测试与截图
 - mock API：`tests/mock/deepseek-server.mjs` 模拟 `GET /models`、`POST /anthropic/v1/messages` 流式事件（思考 / 搜索卡片 / 引用 / 正文 / 标题）、`/anthropic/v1/files`、`/v1/tools/tts` 与 `/v1/tools/asr`

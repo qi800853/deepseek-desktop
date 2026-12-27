@@ -41,7 +41,7 @@ Windows 用户从 GitHub Release 下载安装包或便携版，首次打开跟�
 - 验收画面：公开仓库 `qi800853/deepseek-desktop` 可访问，Release 有 v1.0.1 安装包与校验文件，仓库描述/topics/主页齐全，CI 绿灯
 - 出口：
   - [x] 创建公开仓库并推送 `main`，CI 通过（run 52081253137，53 秒）
-  - [x] 设置仓库描述、13 个 topics、主页为 latest release；社交预览图素材已备 `docs/social-preview.png`（GitHub 无 CLI 接口，实际上传需网页手动操作）
+  - [x] 设置仓库描述（中英混排）、19 个 topics（留 1 空位）、主页为 latest release；Discussions 已开启并建 3 条种子帖；社交预览图素材已备 `build/social-preview.png`（GitHub 无 CLI 接口，实际上传需网页手动操作）
   - [x] 发布 v1.0.0 并更新到 v1.0.1 Release（安装包、便携版、SHA256SUMS.txt 与发布说明）
   - [x] 发布后检查 README 中三个下载链接均返回 HTTP 200
 - 依赖：M2
