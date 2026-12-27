@@ -10,3 +10,4 @@
 - D8 2026-12-27 首轮请求开启标题；手动重命名写入 `titleLocked` 后不再被 API 标题覆盖；编辑首轮且未锁定时允许重新生成标题。
 - D9 2026-12-27 备份只接受本应用导出的 v1 JSON，覆盖式导入前整体校验，不兼容外来格式；DeepSeek 网页端导出 ZIP 导入留到 M4。
 - D10 2026-12-27 README 截图全部由 `test:e2e` 的真实 Electron 窗口 + 本地 mock API 生成，并在 README 与实现记录中明确说明数据来源，不伪称真实模型回复。
+- D11 2026-12-27 v1.0.0 发布在 `qi800853/deepseek-desktop`（公开，MIT，作者清欢，Release v1.0.0）；社交预览图因 GitHub 无 REST/CLI 接口只备好 `docs/social-preview.png`，待网页手动上传。

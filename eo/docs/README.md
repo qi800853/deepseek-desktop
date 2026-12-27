@@ -23,4 +23,4 @@ flowchart LR
 | 界面系统 | Token、四层组件、双主题、向导、聊天页与组件预览页 | [modules/ui.md](modules/ui.md) |
 
 ## 现在到哪
-v1.0.0 已实现并通过 `npm run check` 与 `npm run test:e2e`：首次向导、模型与思考强度、联网搜索 / 引用、文件问答、TTS/ASR、编辑重发、重新生成、备份导入导出、双主题与重启持久化均可用。当前处于打包与公开发布阶段（M2 / M3）；下一个要拍板的点：是否投入 M4（自动更新、导入 DeepSeek 网页端导出 ZIP、macOS / Linux 构建）。
+v1.0.0 已公开发布到 [qi800853/deepseek-desktop](https://github.com/qi800853/deepseek-desktop)，Release 含 Windows 安装包、便携 zip 与 SHA256SUMS.txt；CI 通过，四种形态（开发构建、解压目录、便携 zip、NSIS 安装）均跑通完整 e2e。M1–M3 完成，M4 待规划；下一个要拍板的点：是否投入自动更新、导入 DeepSeek 网页端导出 ZIP、macOS / Linux 构建与英文界面。

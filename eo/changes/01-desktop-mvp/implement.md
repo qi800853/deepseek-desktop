@@ -37,3 +37,10 @@
 - ASR 仅做客户端协议单测，未做真实麦克风录音的端到端录制（e2e 环境无声卡输入）；界面在无权限 / 无设备时给出中文错误提示。
 - 自动更新、DeepSeek 网页端导出 ZIP 导入、macOS / Linux 构建、英文界面留待 M4。
 - 静默安装后 `runAfterFinish: true` 会自动拉起应用；这是面向真实用户的预期行为，测试时需先关闭该进程再卸载。
+
+## 发布记录（2026-12-27）
+
+- 仓库：https://github.com/qi800853/deepseek-desktop （公开；描述、13 个 topics、主页均已在 `gh repo edit` 中设置）
+- Release：https://github.com/qi800853/deepseek-desktop/releases/tag/v1.0.0 （Setup exe 124,841,981 字节；便携 zip 157,020,103 字节；SHA256SUMS.txt 209 字节）
+- CI：push 触发的 `CI` 工作流（run 52081253137）通过；README 三个下载链接 HTTP 200 校验通过。
+- 社交预览图：`docs/social-preview.png` 已生成；GitHub 不提供 CLI 上传接口，待网页手动设置。
