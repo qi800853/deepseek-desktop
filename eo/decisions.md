@@ -11,3 +11,4 @@
 - D9 2026-12-27 备份只接受本应用导出的 v1 JSON，覆盖式导入前整体校验，不兼容外来格式；DeepSeek 网页端导出 ZIP 导入留到 M4。
 - D10 2026-12-27 README 截图全部由 `test:e2e` 的真实 Electron 窗口 + 本地 mock API 生成，并在 README 与实现记录中明确说明数据来源，不伪称真实模型回复。
 - D11 2026-12-27 v1.0.0 发布在 `qi800853/deepseek-desktop`（公开，MIT，作者清欢，Release v1.0.0）；社交预览图因 GitHub 无 REST/CLI 接口只备好 `docs/social-preview.png`，待网页手动上传。
+- D12 2026-12-27 v1.0.1 修复 `latest_reminder` 契约：真实 API 仅接受 `App` / `Web`，v1.0.0 传 `Windows` 导致首条消息 400；改为 `App`（桌面客户端），星期用中文（星期日…星期六）、语言 `中文`，并在 mock 中按真实 API 规则校验、e2e 断言防回归。

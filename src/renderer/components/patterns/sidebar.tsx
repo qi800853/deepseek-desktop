@@ -56,6 +56,7 @@ interface SidebarProps {
   collapsed: boolean
   hasApiKey: boolean
   apiKeyMasked: string
+  version: string
   theme: ThemePreference
   resolvedTheme: ResolvedTheme
   onToggleCollapse: () => void
@@ -85,6 +86,7 @@ export function Sidebar({
   collapsed,
   hasApiKey,
   apiKeyMasked,
+  version,
   theme,
   resolvedTheme,
   onToggleCollapse,
@@ -351,7 +353,7 @@ export function Sidebar({
             <Star className="size-4" />
           </Button>
           <span className="ml-auto text-[10px] font-medium tracking-wide text-muted-soft">
-            v1.0.0 · MIT · 非官方
+            v{version} · MIT · 非官方
           </span>
         </div>
       </div>

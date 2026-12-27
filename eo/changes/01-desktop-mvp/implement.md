@@ -48,3 +48,15 @@
 - 发布后修复了 Mermaid v13 暗色主题的标签可读性，重建产物并以 `gh release upload --clobber` 替换了 v1.0.0 的三个资产、同步更新 Release Notes 校验值；最终产物三种形态再次验证通过。
 - CI：push 触发的 `CI` 工作流通过（run 52081253137、52081815138；最终文档提交后由仓库 Actions 再次验证）。
 - 社交预览图：`docs/social-preview.png` 已生成；GitHub 不提供 CLI 上传接口，待网页手动设置。
+
+## v1.0.1 修复记录（2026-12-27）
+
+- **问题**：用户安装 v1.0.0 后首次发送消息，真实 API 返回 `400 Invalid 'messages.0.content': unknown platform 'Windows'`。
+- **原因**：`formatLatestReminder()` 接收了 `platformLabel()` 返回的 `Windows`；API 契约要求 `<date>,<weekday>,<location>,<platform>,<language>`，`platform` 只能是 `App` 或 `Web`，`weekday` 用 `language` 对应语言书写，`language` 为语言自称（如 `中文`）。
+- **修复**：`formatLatestReminder(now, platform: 'App' | 'Web' = 'App')` 固定输出 `<YYYY-MM-DD>,星期X,中国,App,中文`；删除 `platformLabel()`；mock 增加与真实 API 一致的 `latest_reminder` 校验（日期合法性、中文星期与日期匹配、语言 `中文`、平台 `App|Web`、后必须紧接 `user`），e2e 断言首轮 reminder；侧栏版本号改读 `appInfo.version`，向导顶部移除写死版本号；版本号升到 1.0.1。
+- **验证**：`npm run typecheck`、`npm run check:ui`（22 文件）、`npm run test`（36 用例）、`npm run build`、`npm run test:e2e`（8 次流式请求 + 文件 + TTS + Mermaid，非法 reminder 会被 mock 400 拒绝）全部通过；v1.0.1 的解压目录、便携 zip 解压产物、NSIS 静默安装产物各跑通一次完整 e2e，安装测试后静默卸载并确认快捷方式与程序文件移除。
+- **Release**：https://github.com/qi800853/deepseek-desktop/releases/tag/v1.0.1
+  - Setup exe：124,841,198 字节，SHA-256 `39f94cbf855fa7dac789559d6abf20eb740e54886aaad79ff97267f44d56c1d3`
+  - 便携 zip：157,020,569 字节，SHA-256 `4e660e9b33410f81d9e4d415fe5c25db30a243ba8d1fa4287494011f5a0eb8a3`
+  - `SHA256SUMS.txt`：209 字节（与本地 sha256sum 一致）
+- 真实 API 验证仍受限于环境无可用 Key：本次错误由用户真实调用暴露，修复后以「官方文档规则 + mock 严格校验 + 单测 + e2e」四层确认；首次真实调用仍建议观察。

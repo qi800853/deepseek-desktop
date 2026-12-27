@@ -36,7 +36,7 @@ export function OnboardingFrame({ step, children }: OnboardingFrameProps) {
       <header className="app-drag relative z-10 flex h-10 shrink-0 items-center justify-between px-5 pt-1">
         <Brand compact showSubtitle={false} />
         <span className="pr-28 text-[11px] font-medium tracking-wide text-muted-soft">
-          非官方开源项目 · MIT · v1.0.0
+          非官方开源项目 · MIT
         </span>
       </header>
 

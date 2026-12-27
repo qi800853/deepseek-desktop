@@ -248,6 +248,37 @@ function pickScenario(text) {
   return 'generic'
 }
 
+const REMINDER_WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+
+/** 复刻 DeepSeek API 对 latest_reminder 的校验，防止回归到非法 platform / weekday / language。 */
+function validateLatestReminder(content) {
+  if (typeof content !== 'string') return 'latest_reminder.content must be a string'
+  const parts = content.split(',')
+  if (parts.length < 5) return "Invalid latest_reminder: expected '<date>,<weekday>,<location>,<platform>,<language>'"
+  const date = parts[0]
+  const weekday = parts[1]
+  const platform = parts[parts.length - 2]
+  const language = parts[parts.length - 1]
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
+  if (!match) return `Invalid latest_reminder date '${date}': expected YYYY-MM-DD`
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  const parsed = new Date(Date.UTC(year, month - 1, day))
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) {
+    return `Invalid latest_reminder date '${date}'`
+  }
+  if (language !== '中文') return `Invalid latest_reminder language '${language}': expected a supported native language name such as '中文'`
+  const expectedWeekday = REMINDER_WEEKDAYS[parsed.getUTCDay()]
+  if (weekday !== expectedWeekday) {
+    return `Invalid latest_reminder weekday '${weekday}' for ${date}: expected '${expectedWeekday}' in 中文`
+  }
+  if (platform !== 'App' && platform !== 'Web') {
+    return `Invalid 'latest_reminder': unknown platform '${platform}'. Expected '<date>,<weekday>,<location>,<platform>,<language>' (e.g. '2026-11-09,Monday,Singapore,Web,English'): platform 'App' or 'Web'`
+  }
+  return null
+}
+
 function lastUserText(messages) {
   if (!Array.isArray(messages)) return ''
   for (let index = messages.length - 1; index >= 0; index -= 1) {
@@ -307,13 +338,31 @@ async function handleMessages(req, res, body, recorded) {
     sendJson(res, 401, { error: { message: 'Authentication Fails, Your api key is invalid', type: 'authentication_error' } })
     return
   }
+  const messageListForValidation = Array.isArray(body.messages) ? body.messages : []
+  let reminderContent = null
+  for (let index = 0; index < messageListForValidation.length; index += 1) {
+    const message = messageListForValidation[index]
+    if (message?.role !== 'latest_reminder') continue
+    const problem = validateLatestReminder(message.content)
+    if (problem) {
+      sendJson(res, 400, { error: { message: problem, type: 'invalid_request_error' } })
+      return
+    }
+    const next = messageListForValidation[index + 1]
+    if (!next || next.role !== 'user') {
+      sendJson(res, 400, { error: { message: 'latest_reminder must be immediately followed by a user message', type: 'invalid_request_error' } })
+      return
+    }
+    reminderContent ??= message.content
+  }
+
   const scenarioKey = pickScenario(lastUserText(body.messages))
   const scenario = SCENARIOS[scenarioKey]
   const thinkingEnabled = body.thinking?.type !== 'disabled'
   const toolNames = Array.isArray(body.tools) ? body.tools.map((tool) => tool.name ?? tool.type) : []
   const webSearchEnabled = toolNames.includes('deepseek_web_search')
 
-  const hasFile = (Array.isArray(body.messages) ? body.messages : []).some(
+  const hasFile = messageListForValidation.some(
     (message) =>
       message?.role === 'user' &&
       Array.isArray(message.content) &&
@@ -328,7 +377,8 @@ async function handleMessages(req, res, body, recorded) {
     title: Boolean(body.title?.enabled),
     scenario: scenarioKey,
     messageCount: body.messages?.length ?? 0,
-    hasFile
+    hasFile,
+    reminder: reminderContent
   })
 
   res.writeHead(200, {

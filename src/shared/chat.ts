@@ -28,7 +28,10 @@ export const DEFAULT_SYSTEM_PROMPT = [
 
 const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
 
-export function formatLatestReminder(now = new Date(), platform = 'Windows'): string {
+export type ReminderPlatform = 'App' | 'Web'
+
+/** latest_reminder 契约：date,weekday(用 language 书写),location,platform('App'|'Web'),language(语言自称)。 */
+export function formatLatestReminder(now = new Date(), platform: ReminderPlatform = 'App'): string {
   const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   return `${date},${WEEKDAYS[now.getDay()]},中国,${platform},中文`
 }

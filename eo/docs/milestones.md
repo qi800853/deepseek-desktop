@@ -31,18 +31,18 @@ Windows 用户从 GitHub Release 下载安装包或便携版，首次打开跟�
 ## M2：可发布的 Windows 安装包（完成）
 - 验收画面：双击安装包完成安装并启动，或解压便携版双击即用；README 首屏有真实截图与下载按钮
 - 出口：
-  - [x] 应用图标与安装包/便携版构建成功（`DeepSeek-Desktop-Setup-1.0.0.exe` 120 MB、便携 zip 150 MB）
+  - [x] 应用图标与安装包/便携版构建成功（`DeepSeek-Desktop-Setup-1.0.1.exe` 119 MB、便携 zip 150 MB）
   - [x] 安装版、便携版与解压目录各跑通一次完整 e2e
   - [x] 真实应用截图产出到 `docs/screenshots/`（10 张：向导、暗色对话、展开思考、思考强度、模型菜单、设置、浅色代码、数学公式、文件问答）
   - [x] 中文主 README + 英文 README、LICENSE、贡献指南、CHANGELOG、CI 工作流
 - 依赖：M1
 
 ## M3：公开发布与增长（完成）
-- 验收画面：公开仓库 `qi800853/deepseek-desktop` 可访问，Release 有 v1.0.0 安装包与校验文件，仓库描述/topics/主页齐全，CI 绿灯
+- 验收画面：公开仓库 `qi800853/deepseek-desktop` 可访问，Release 有 v1.0.1 安装包与校验文件，仓库描述/topics/主页齐全，CI 绿灯
 - 出口：
   - [x] 创建公开仓库并推送 `main`，CI 通过（run 52081253137，53 秒）
   - [x] 设置仓库描述、13 个 topics、主页为 latest release；社交预览图素材已备 `docs/social-preview.png`（GitHub 无 CLI 接口，实际上传需网页手动操作）
-  - [x] 发布 v1.0.0 Release（安装包、便携版、SHA256SUMS.txt 与发布说明）
+  - [x] 发布 v1.0.0 并更新到 v1.0.1 Release（安装包、便携版、SHA256SUMS.txt 与发布说明）
   - [x] 发布后检查 README 中三个下载链接均返回 HTTP 200
 - 依赖：M2
 

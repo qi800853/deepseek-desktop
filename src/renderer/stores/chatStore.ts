@@ -27,7 +27,7 @@ import {
   saveConversation,
   serializeBackup
 } from '@/lib/storage'
-import { asChatError, errorMessage, platformLabel } from '@/lib/utils'
+import { asChatError, errorMessage } from '@/lib/utils'
 
 interface StreamTarget {
   conversationId: string
@@ -142,7 +142,7 @@ function healConversation(conversation: Conversation): { conversation: Conversat
 }
 
 function reminderNow(): string {
-  return formatLatestReminder(new Date(), platformLabel())
+  return formatLatestReminder(new Date())
 }
 
 export const useChatStore = create<ChatState>((set, get) => {

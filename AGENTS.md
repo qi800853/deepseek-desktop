@@ -2,7 +2,7 @@
 
 给中文用户的 Windows 桌面 AI 对话工具：首次打开跟着向导填入 API Key，即可使用深度思考、联网搜索、链接阅读、文件问答与语音。
 它只调用 DeepSeek 开放平台 API，不内嵌 chat.deepseek.com，也不代表 DeepSeek 官方。
-当前阶段：v1.0.0 已发布（M1–M3 完成，M4 待规划；详见 eo/docs/milestones.md）
+当前阶段：v1.0.1 已发布（M1–M3 完成，M4 待规划；详见 eo/docs/milestones.md）
 
 ## 北极星
 > 新用户下载安装包后，不看文档就能在 3 分钟内完成配置并得到一次带思考与联网搜索的完整回答。

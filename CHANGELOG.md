@@ -1,5 +1,15 @@
 # 更新日志
 
+## v1.0.1 — 2026-12-27
+
+修复安装后首次发送消息即报 400 的问题。
+
+### 修复
+
+- `latest_reminder` 的平台字段由 `Windows` 改为 API 允许的 `App`，格式严格为 `<date>,<中文星期>,<location>,App,中文`。此前真实 API 会返回 `Invalid 'messages.0.content': unknown platform 'Windows'`，导致 v1.0.0 无法开始对话。
+- 侧栏底部版本号改为读取应用实际版本；向导顶部移除写死的版本号。
+- 本地 mock API 增加与真实 API 一致的 `latest_reminder` 校验（日期、中文星期、平台 `App|Web`、语言 `中文`、后接 user 消息），端到端测试新增对应断言，防止回归。
+
 ## v1.0.0 — 2026-12-27
 
 首个公开版本。

@@ -172,6 +172,7 @@ export function ChatPage({ settings, info, resolvedTheme }: ChatPageProps) {
         collapsed={sidebarCollapsed}
         hasApiKey={settings.hasApiKey}
         apiKeyMasked={settings.apiKeyMasked}
+        version={info.version}
         theme={settings.theme}
         resolvedTheme={resolvedTheme}
         onToggleCollapse={() => setSidebarCollapsed((value) => !value)}

@@ -125,11 +125,11 @@ describe('buildRequestMessages', () => {
       assistant('a2', [], { status: 'error', error: { code: 'network', message: '网络错误' } }),
       user('u3', '第二个问题')
     ]
-    const result = buildRequestMessages(history, '2026-12-27,星期日,中国,Windows,中文')
+    const result = buildRequestMessages(history, '2026-12-27,星期日,中国,App,中文')
     expect(result.map((message) => message.role)).toEqual(['user', 'assistant', 'latest_reminder', 'user'])
     expect(result[0]).toEqual({ role: 'user', content: '第一个问题' })
     expect(result[1]).toEqual({ role: 'assistant', content: [{ type: 'text', text: '第一个回答' }] })
-    expect(result[2]).toEqual({ role: 'latest_reminder', content: '2026-12-27,星期日,中国,Windows,中文' })
+    expect(result[2]).toEqual({ role: 'latest_reminder', content: '2026-12-27,星期日,中国,App,中文' })
     expect(result[3]).toEqual({ role: 'user', content: '第二个问题' })
   })
 
@@ -351,8 +351,11 @@ describe('stream event merging and reply view', () => {
 })
 
 describe('small helpers', () => {
-  it('formats a deterministic latest reminder', () => {
-    expect(formatLatestReminder(new Date(2026, 11, 27, 12), 'Windows')).toBe('2026-12-27,星期日,中国,Windows,中文')
+  it('formats a deterministic latest reminder with an API-valid platform and Chinese weekday', () => {
+    const date = new Date(2026, 11, 27, 12)
+    expect(formatLatestReminder(date)).toBe('2026-12-27,星期日,中国,App,中文')
+    expect(formatLatestReminder(date, 'Web')).toBe('2026-12-27,星期日,中国,Web,中文')
+    expect(formatLatestReminder(date)).toMatch(/^\d{4}-\d{2}-\d{2},星期[一二三四五六日],.*,(App|Web),中文$/)
   })
 
   it('builds a readable conversation title', () => {

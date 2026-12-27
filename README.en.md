@@ -57,8 +57,8 @@ Get the latest build from [Releases](https://github.com/qi800853/deepseek-deskto
 
 | Asset | Best for | Notes |
 | --- | --- | --- |
-| [`DeepSeek-Desktop-Setup-1.0.0.exe`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-Setup-1.0.0.exe) | Most users | NSIS installer, custom install directory, desktop and Start Menu shortcuts |
-| [`DeepSeek-Desktop-1.0.0-win-x64-portable.zip`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-1.0.0-win-x64-portable.zip) | No installation needed | Unzip and run `DeepSeek Desktop.exe`; user data still lives in `%APPDATA%` |
+| [`DeepSeek-Desktop-Setup-1.0.1.exe`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-Setup-1.0.1.exe) | Most users | NSIS installer, custom install directory, desktop and Start Menu shortcuts |
+| [`DeepSeek-Desktop-1.0.1-win-x64-portable.zip`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-1.0.1-win-x64-portable.zip) | No installation needed | Unzip and run `DeepSeek Desktop.exe`; user data still lives in `%APPDATA%` |
 
 - Requirements: Windows 10 / 11 x64.
 - Checksums: [`SHA256SUMS.txt`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/SHA256SUMS.txt).

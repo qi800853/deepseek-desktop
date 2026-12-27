@@ -154,6 +154,7 @@ try {
   assert.ok(searchRequest.tools.includes('deepseek_web_search') && searchRequest.tools.includes('deepseek_read_url'))
   assert.equal(searchRequest.title, true, '首轮请求应开启标题')
   assert.equal(searchRequest.messageCount, 2, '首轮请求应包含 latest_reminder + user 两条消息')
+  assert.match(searchRequest.reminder ?? '', /^\d{4}-\d{2}-\d{2},星期[一二三四五六日],.*,App,中文$/, 'latest_reminder 必须符合 API 格式且 platform 为 App')
 
   await dismissToasts(page)
   await setLogScroll(page, 'top')

@@ -6,14 +6,6 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))
 }
 
-export function platformLabel(): string {
-  const ua = navigator.userAgent
-  if (/Windows/i.test(ua)) return 'Windows'
-  if (/Mac OS X|Macintosh/i.test(ua)) return 'macOS'
-  if (/Linux/i.test(ua)) return 'Linux'
-  return 'Desktop'
-}
-
 export function errorMessage(error: unknown): string {
   if (error && typeof error === 'object' && 'message' in error && typeof (error as { message: unknown }).message === 'string') {
     return (error as { message: string }).message

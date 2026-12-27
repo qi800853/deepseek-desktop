@@ -1,6 +1,6 @@
 {
   "name": "deepseek-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DeepSeek Desktop — 清欢维护的非官方 DeepSeek API 桌面客户端，支持深度思考、联网搜索、文件问答与语音。",
   "main": "./out/main/index.js",
   "author": "清欢",

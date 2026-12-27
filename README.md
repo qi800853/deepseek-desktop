@@ -54,7 +54,7 @@
 | 朗读回答 | 点击朗读按钮流式取回音频并播放，可随时停止 | `POST /v1/tools/tts`（`stella` / `tide`） |
 | 语音输入 | 浏览器录音 → 重采样为 16 kHz 单声道 16-bit WAV → 转写并插入输入框 | `POST /v1/tools/asr` |
 | 内容安全 | 开启基础风控；拒答时展示专门提示，不把被拒内容当作正常回答 | `safety_check: {level: "high"}`，`stop_reason: "refusal"` |
-| 用户元信息 | 自动附带日期、星期、平台、语言快照 | `role: "latest_reminder"` 消息 |
+| 用户元信息 | 自动附带日期、中文星期、所在地、平台 `App` 与语言 `中文` 的快照 | `role: "latest_reminder"` 消息（严格遵循 API 格式） |
 | Markdown 渲染 | GFM 表格 / 任务列表、代码高亮与复制、KaTeX 公式、Mermaid 图表按需渲染 | 客户端渲染 |
 | 会话与数据 | IndexedDB 本地持久化；备份 JSON 导入前整体校验；导出文件永远不含 API Key | 本地数据层 |
 
@@ -87,8 +87,8 @@
 
 | 产物 | 适合谁 | 说明 |
 | --- | --- | --- |
-| [`DeepSeek-Desktop-Setup-1.0.0.exe`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-Setup-1.0.0.exe) | 大多数用户（推荐） | NSIS 安装包，可选安装目录，自动创建桌面与开始菜单快捷方式 |
-| [`DeepSeek-Desktop-1.0.0-win-x64-portable.zip`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-1.0.0-win-x64-portable.zip) | 不想安装、想放 U 盘 | 解压后双击 `DeepSeek Desktop.exe` 即用，用户数据仍在 `%APPDATA%` |
+| [`DeepSeek-Desktop-Setup-1.0.1.exe`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-Setup-1.0.1.exe) | 大多数用户（推荐） | NSIS 安装包，可选安装目录，自动创建桌面与开始菜单快捷方式 |
+| [`DeepSeek-Desktop-1.0.1-win-x64-portable.zip`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-1.0.1-win-x64-portable.zip) | 不想安装、想放 U 盘 | 解压后双击 `DeepSeek Desktop.exe` 即用，用户数据仍在 `%APPDATA%` |
 
 - 系统要求：Windows 10 / 11 x64。
 - 校验值：[`SHA256SUMS.txt`](https://github.com/qi800853/deepseek-desktop/releases/latest/download/SHA256SUMS.txt)。
