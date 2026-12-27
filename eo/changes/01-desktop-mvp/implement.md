@@ -1,0 +1,39 @@
+# 01 desktop-mvp — 实现与自验
+
+## 交付
+
+- **工程**：Electron 45 + electron-vite 6 + React 19 + TypeScript 7 + Tailwind CSS v4 + Radix 原语 + Lucide + Motion + Zustand + idb；国内镜像写入 `.npmrc` 与 `electron-builder.yml`。
+- **主进程**：窗口与自定义标题栏、单实例锁、权限与导航拦截、生产 CSP 注入、`SettingsStore`（`safeStorage` 加密）、`DeepSeekClient`（Messages SSE、Files、TTS、ASR）、`SseParser`、`files:save-text` 原生保存。
+- **preload / shared**：白名单 IPC 与类型；请求构造、流事件合并、回答视图、错误映射等纯函数。
+- **界面**：四层组件；`OnboardingPage` 三步向导；`ChatPage`（侧栏、头部配置徽章、欢迎页、消息流、输入区、设置、Toast）；`DesignSystemPage`（`#/design-system`）。深海暗色 / 浅色双主题，默认跟随系统。
+- **能力**：模型 Flash / Pro，思考 关闭 / 低 / 高 / 极深，联网搜索与深度思考搜索、阅读链接、引用、标题、附件（图片压缩 / 文档 / 语料）、TTS、ASR、拒答处理、编辑重发、重新生成、重命名、置顶、搜索、导出 Markdown、JSON 备份导入导出、清空全部对话。
+- **资产**：`build/icon.svg` 原创图标与生成物 `icon.png` / `icon.ico`；`docs/screenshots/01..10` 截图；`docs/social-preview.png`；`README.md`、`README.en.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`、CI。
+- **产物**：`release/DeepSeek-Desktop-Setup-1.0.0.exe`（NSIS x64）、`release/DeepSeek-Desktop-1.0.0-win-x64-portable.zip`（zip x64）、`release/SHA256SUMS.txt`。
+
+## 自验（2026-12-27）
+
+| 检查 | 结果 |
+|---|---|
+| `npm run typecheck` | 通过 |
+| `npm run lint` | 0 error / 0 warning（收尾时重跑确认） |
+| `npm run check:ui` | 通过，扫描 21 个页面 / 复合组件文件无违规 |
+| `npm run test` | 4 个测试文件，36 个用例全部通过 |
+| `npm run build` | 通过，生产 HTML 注入 CSP |
+| `npm run test:e2e`（开发构建） | 通过：models=2，messages=7，files=1，tts=1；含向导、流式搜索与引用、展开思考、菜单、设置、浅色、代码 / 表格、Pro+极深追问、KaTeX、TTS、文件上传、编辑重发、重新生成、备份导出与覆盖导入、重命名、重启持久化 |
+| 打包后 `win-unpacked` + 完整 e2e | 通过（同样 7 次消息请求、1 次上传、1 次 TTS） |
+| 便携 zip 解压 + 完整 e2e | 通过 |
+| NSIS `/S` 安装到 `tmp/eo/install-test` + 完整 e2e | 通过；静默卸载后快捷方式、注册表项与程序文件已移除（空目录随后清理） |
+| `npm run screenshots` | 生成 10 张真实 Electron 窗口截图 + 社交预览图 |
+
+### 截图清单
+`01-hero-dark.png` 暗色联网搜索主界面 · `02-onboarding.png` 向导第 1 步 · `03-onboarding-preferences.png` 向导第 3 步 · `04-thinking.png` 展开思考 · `05-thinking-levels.png` 思考强度菜单 · `06-models.png` 模型菜单 · `07-settings.png` 设置 · `08-light-code.png` 浅色代码高亮 · `09-math-dark.png` KaTeX 公式 · `10-file-chat.png` 文件问答。
+
+截图全部来自真实运行的 Electron 窗口，数据由 `tests/mock/deepseek-server.mjs` 本地模拟 API 注入；未使用静态 HTML 或组件预览页冒充。
+
+## 取舍与已知限制
+
+- 未做代码签名：Windows SmartScreen 可能提示；README 已说明。
+- 未测试真实 DeepSeek API Key 的端到端对话（环境中无可用 Key）；协议字段依据 2026-12-27 官方文档与单元测试验证，mock 严格按 Messages SSE 结构生成事件。真实 API 的细微字段差异是首要回归观察点。
+- ASR 仅做客户端协议单测，未做真实麦克风录音的端到端录制（e2e 环境无声卡输入）；界面在无权限 / 无设备时给出中文错误提示。
+- 自动更新、DeepSeek 网页端导出 ZIP 导入、macOS / Linux 构建、英文界面留待 M4。
+- 静默安装后 `runAfterFinish: true` 会自动拉起应用；这是面向真实用户的预期行为，测试时需先关闭该进程再卸载。

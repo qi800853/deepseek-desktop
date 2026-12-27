@@ -1,0 +1,28 @@
+# dependencies & build output
+node_modules/
+out/
+dist/
+release/
+*.tsbuildinfo
+.vite/
+
+# local eo artifacts
+tmp/eo/
+
+# logs & env
+*.log
+.env
+.env.*
+!.env.example
+
+# editor / os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# test artifacts
+test-results/
+playwright-report/
+coverage/
