@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeepSeek Desktop — Windows 上的 DeepSeek API 桌面客户端（API Key 版）</title>
+  <meta name="description" content="DeepSeek Desktop（API Key 版）是清欢维护的非官方开源 DeepSeek API 桌面客户端：在 Windows 上用你自己的 API Key，使用思考模式、联网搜索与引用、文件问答和语音。" />
+  <meta name="theme-color" content="#060b18" />
+  <meta property="og:title" content="DeepSeek Desktop — 把 DeepSeek 放进你的 Windows 桌面（API Key 版）" />
+  <meta property="og:description" content="用你自己的 DeepSeek API Key，在 Windows 桌面使用思考模式、联网搜索与来源引用、文件问答和语音。非官方开源，MIT。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="DeepSeek Desktop 首页">
+        <img src="assets/icon.png" width="34" height="34" alt="" />
+        <span>DeepSeek Desktop</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#why">为什么是 API Key 版</a>
+        <a href="#features">能力</a>
+        <a href="#screenshots">截图</a>
+        <a href="#compare">定位差异</a>
+        <a href="#download">下载</a>
+      </nav>
+      <a class="btn btn-ghost btn-sm nav-github" href="https://github.com/qi800853/deepseek-desktop" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill"><span class="dot"></span>非官方开源 · API Key 版 · Windows 10/11</span>
+          <h1>把 DeepSeek 放进你的<br /><span class="grad">Windows 桌面</span></h1>
+          <p class="lead">
+            用你自己的 DeepSeek API Key，在 Windows 桌面使用思考模式、联网搜索与来源引用、文件问答和语音——一个安静、开源、可自行构建的 Electron 客户端。
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-Setup-1.0.1.exe">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+              下载 v1.0.1 安装包
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-1.0.1-win-x64-portable.zip">便携版 zip</a>
+          </div>
+          <p class="hero-note">
+            Windows 10/11 x64 · 安装版与便携版共用数据 · 本构建未签名（SmartScreen 点「更多信息 → 仍要运行」）·
+            <a href="https://github.com/qi800853/deepseek-desktop/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256 校验值</a>
+          </p>
+          <ul class="trust" aria-label="项目事实">
+            <li><strong>v1.0.1</strong><span>唯一在维护版本</span></li>
+            <li><strong>MIT</strong><span>开源协议</span></li>
+            <li><strong>36</strong><span>单元测试</span></li>
+            <li><strong>0</strong><span>账号与遥测</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <div class="orb"></div>
+          <img class="hero-icon" src="assets/icon.png" width="220" height="220" alt="" />
+          <div class="float-card fc-1"><span class="fc-k">思考强度</span><span class="fc-v">极深</span></div>
+          <div class="float-card fc-2"><span class="fc-k">联网搜索</span><span class="fc-v">3 个来源 · 已引用</span></div>
+          <div class="float-card fc-3"><span class="fc-k">API Key</span><span class="fc-v">仅本机 · 已加密</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">为什么是 API Key 版</span>
+          <h2>网页端不认 API Key，<br class="hide-sm" />所以我们把它做成了桌面客户端</h2>
+          <p><code>chat.deepseek.com</code> 需要账号登录，不接受 API Key；DeepSeek 开放平台则把网页端同款对话能力开放给了 API。DeepSeek Desktop 把这些能力收进一个只为 DeepSeek 服务的 Windows 客户端。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="ico ico-cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a4.5 4.5 0 0 0-4.5 4.5c0 .7.16 1.36.45 1.95A4 4 0 0 0 5 13a4 4 0 0 0 1.2 2.88A3.8 3.8 0 0 0 9 21h3V3h-.5Zm0 0h.5a4.5 4.5 0 0 1 4.5 4.5c0 .7-.16 1.36-.45 1.95A4 4 0 0 1 19 13a4 4 0 0 1-1.2 2.88A3.8 3.8 0 0 1 15 21h-3"/></svg>
+            </div>
+            <h3>思考模式四档可调</h3>
+            <p>关闭 / 低 / 高 / 极深。思考过程流式展示、可展开、带耗时；事实问答用低档更快，复杂推理与多步搜索切到极深。</p>
+          </article>
+          <article class="card">
+            <div class="ico ico-blue">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg>
+            </div>
+            <h3>联网搜索与来源引用</h3>
+            <p>开启联网后模型按需检索，来源以卡片呈现，正文带可点击的引用角标；开启思考时自动升级为深度思考搜索，还能阅读你贴出的链接。</p>
+          </article>
+          <article class="card">
+            <div class="ico ico-violet">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.4 2.9 8.3 7 9.5 4.1-1.2 7-5.1 7-9.5V6l-7-3Zm-3 9 2 2 4-4"/></svg>
+            </div>
+            <h3>密钥只存本机</h3>
+            <p>API Key 只进入 Electron 主进程，用系统 <code>safeStorage</code>（Windows DPAPI）加密保存；渲染层、日志、备份与错误提示都不会出现明文。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">能力</span>
+          <h2>一个桌面客户端，装下网页端同款对话能力</h2>
+          <p>模型、思考强度、联网工具、文件解析、语音与 Markdown 渲染，都围绕 DeepSeek API 做成中文优先的完整体验。</p>
+        </div>
+        <div class="grid-3 features">
+          <article class="card card-tight">
+            <h3><span class="num">01</span>模型与思考强度</h3>
+            <p>DeepSeek V4.1 Flash / V4 Pro 随时切换；思考关闭 / 低 / 高 / 极深。回答下方能看到本次 token 消耗。</p>
+          </article>
+          <article class="card card-tight">
+            <h3><span class="num">02</span>深度思考搜索</h3>
+            <p><code>deepseek_web_search</code> 搜索卡片带站点信息与摘要，可展开更多来源；<code>deepseek_read_url</code> 自动阅读链接并保留上下文。</p>
+          </article>
+          <article class="card card-tight">
+            <h3><span class="num">03</span>文件与图片问答</h3>
+            <p>PDF、Word、PPT、文本、代码、表格、EPUB 与图片；拖拽、粘贴或点回形针，经 Files API 上传后随消息提问。</p>
+          </article>
+          <article class="card card-tight">
+            <h3><span class="num">04</span>语音输入与朗读</h3>
+            <p>点麦克风说话自动转成文字；回答可一键朗读，海星 / 暗潮两种音色，随时停止。</p>
+          </article>
+          <article class="card card-tight">
+            <h3><span class="num">05</span>Markdown 全渲染</h3>
+            <p>GFM 表格与任务列表、代码高亮与复制、KaTeX 公式、Mermaid 流程图按需渲染；长回答流式输出可控。</p>
+          </article>
+          <article class="card card-tight">
+            <h3><span class="num">06</span>完整会话与双主题</h3>
+            <p>自动标题、编辑重发、重新生成、置顶、搜索、导出 Markdown、JSON 备份导入导出；深海暗色与浅色，默认跟随系统。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">真实界面</span>
+          <h2>三张截图，来自真实运行的 Electron 窗口</h2>
+          <p>主界面、展开的思考过程、浅色主题下的代码高亮。截图中的对话由本地 mock API 生成，不代表真实模型回复，也不消耗 API 额度。</p>
+        </div>
+        <div class="shots">
+          <figure class="shot shot-main">
+            <div class="shot-frame"><img src="assets/screenshot-main.png" alt="DeepSeek Desktop 深海暗色主界面：思考过程、联网搜索来源卡片与带引用角标的回答" loading="lazy" /></div>
+            <figcaption><strong>深海暗色主界面</strong><span>联网搜索来源卡片 · 引用角标 · 模型 / 思考 / 联网开关</span></figcaption>
+          </figure>
+          <div class="shot-col">
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/screenshot-thinking.png" alt="展开的深度思考过程与完整的回答" loading="lazy" /></div>
+              <figcaption><strong>展开的思考过程</strong><span>思考可折叠 · 带耗时与 token 消耗</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/screenshot-light.png" alt="浅色主题下的代码高亮与表格渲染" loading="lazy" /></div>
+              <figcaption><strong>浅色主题与代码高亮</strong><span>TypeScript 高亮 · 表格渲染 · 一键切换主题</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="fineprint">截图由仓库里的端到端脚本从真实窗口自动截取；完整 11 张截图见 <a href="https://github.com/qi800853/deepseek-desktop/tree/main/docs/screenshots" target="_blank" rel="noopener noreferrer">docs/screenshots</a> 与 README。</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">和 Chatbox 的区别</span>
+          <h2>多模型聚合，还是只为 DeepSeek 做深？</h2>
+          <p>Chatbox 是成熟的多模型桌面客户端；DeepSeek Desktop 选择更窄的路线：只服务 DeepSeek 开放平台，把 DeepSeek 特有的思考强度、联网工具、文件解析和语音做透。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">维度</th>
+                <th scope="col" class="col-ours">DeepSeek Desktop（API Key 版）</th>
+                <th scope="col">Chatbox</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">定位</th>
+                <td class="col-ours">只做 DeepSeek API 的中文 Windows 桌面客户端</td>
+                <td>多模型、多服务商的通用 AI 客户端</td>
+              </tr>
+              <tr>
+                <th scope="row">模型</th>
+                <td class="col-ours"><code>deepseek-flash</code> 与 <code>deepseek-v4-pro</code>，界面围绕二者设计</td>
+                <td>聚合多家厂商与大量模型</td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek 专属能力</th>
+                <td class="col-ours">思考四档、<code>deepseek_web_search</code> 来源卡片、<code>deepseek_read_url</code> 阅读链接、Files API、标题、TTS / ASR 都做了专门界面</td>
+                <td>以通用聊天与模型切换为主；对 DeepSeek 专属工具的支持范围以其官方说明为准</td>
+              </tr>
+              <tr>
+                <th scope="row">界面与代码</th>
+                <td class="col-ours">深海暗色 + 浅色双主题；Electron + React + Tailwind，代码量小，MIT，可自行构建</td>
+                <td>由 Chatbox 团队维护，功能覆盖面更广</td>
+              </tr>
+              <tr>
+                <th scope="row">适合谁</th>
+                <td class="col-ours">只想用 DeepSeek、希望思考过程 / 来源卡片 / 引用角标贴近网页端体验的人</td>
+                <td>同时使用多家模型、需要一个统一入口的人</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fineprint">Chatbox 是其各自作者/团队维护的独立项目，与 DeepSeek Desktop 无关联。本表只说明产品定位差异，不评价优劣；Chatbox 的具体功能、价格与支持范围请以 Chatbox 官方为准。</p>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="download-card">
+          <div class="download-copy">
+            <span class="eyebrow">下载 v1.0.1</span>
+            <h2>准备好你自己的 API Key，<br class="hide-sm" />剩下的交给桌面客户端</h2>
+            <p>v1.0.1 是当前唯一提供下载的版本（早期构建已移除）。覆盖安装会保留原有会话、设置与 API Key。</p>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-lg" href="https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-Setup-1.0.1.exe">下载安装包（NSIS）</a>
+              <a class="btn btn-secondary btn-lg" href="https://github.com/qi800853/deepseek-desktop/releases/latest/download/DeepSeek-Desktop-1.0.1-win-x64-portable.zip">下载便携版 zip</a>
+            </div>
+            <p class="hero-note">
+              <a href="https://github.com/qi800853/deepseek-desktop/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a>
+              ·
+              <a href="https://github.com/qi800853/deepseek-desktop/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">v1.0.1 发布说明</a>
+              ·
+              Windows 10/11 x64 · 约 119 MB / 150 MB
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="step-n">1</span>
+              <div><strong>创建 API Key</strong><p>到 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 开放平台</a> 创建，账户需有可用余额。</p></div>
+            </li>
+            <li>
+              <span class="step-n">2</span>
+              <div><strong>安装或解压</strong><p>双击安装包，或解压便携版后运行 <code>DeepSeek Desktop.exe</code>。未签名构建遇 SmartScreen 点「更多信息 → 仍要运行」。</p></div>
+            </li>
+            <li>
+              <span class="step-n">3</span>
+              <div><strong>跟随三步向导</strong><p>粘贴 API Key（校验不产生费用），选好默认模型、思考强度、联网搜索与主题，开始对话。</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">常见问题</span>
+          <h2>开始之前你可能想知道</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>这是 DeepSeek 官方客户端吗？</summary>
+            <p>不是。DeepSeek Desktop 由清欢独立维护，是非官方开源项目，与 DeepSeek 官方及深度求索公司无关。界面中出现 “DeepSeek” 只用于说明调用的 API 服务。</p>
+          </details>
+          <details>
+            <summary>使用它要花多少钱？</summary>
+            <p>软件本身免费（MIT）。调用 DeepSeek API 产生的 Token 费用由你的 DeepSeek 开放平台账户承担；本应用不收取任何费用，也没有内置付费墙。</p>
+          </details>
+          <details>
+            <summary>我的 API Key 和对话数据存在哪？</summary>
+            <p>API Key 只保存在 Electron 主进程，使用系统 <code>safeStorage</code>（Windows DPAPI）加密写入本地设置文件；会话存在本机 IndexedDB。导出备份不包含 API Key，也不会向除你配置的 API 地址之外的第三方发送数据。</p>
+          </details>
+          <details>
+            <summary>支持导入 DeepSeek 网页端的历史对话吗？</summary>
+            <p>当前版本支持本应用 v1 JSON 备份的导出与覆盖导入，暂不支持直接导入网页端导出的 ZIP；自动更新、macOS / Linux 构建也在路线图中。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.png" width="28" height="28" alt="" />
+        <div>
+          <strong>DeepSeek Desktop</strong>
+          <span>清欢维护的非官方开源 DeepSeek API 桌面客户端（API Key 版）</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="项目链接">
+        <a href="https://github.com/qi800853/deepseek-desktop" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/qi800853/deepseek-desktop/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/qi800853/deepseek-desktop/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+        <a href="https://github.com/qi800853/deepseek-desktop/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/qi800853/deepseek-desktop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 清欢 · 非官方项目，与 DeepSeek 官方无关 · 页面更新于 2026-12-27 · 对应 v1.0.1</span>
+      <span>本页为静态落地页草案；未启用统计或追踪脚本。</span>
+    </div>
+  </footer>
+</body>
+</html>
